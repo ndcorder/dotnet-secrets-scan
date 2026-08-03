@@ -52,7 +52,10 @@ public sealed class ScanSettings : CommandSettings
 
 public sealed class ScanCommand : Command<ScanSettings>
 {
-    public override int Execute(CommandContext context, ScanSettings settings)
+    protected override int Execute(
+        CommandContext context,
+        ScanSettings settings,
+        CancellationToken cancellationToken)
     {
         var projectPath = settings.Path ?? Directory.GetCurrentDirectory();
         projectPath = System.IO.Path.GetFullPath(projectPath);

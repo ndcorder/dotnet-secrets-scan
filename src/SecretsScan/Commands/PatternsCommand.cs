@@ -11,7 +11,10 @@ public sealed class PatternsSettings : CommandSettings
 
 public sealed class PatternsCommand : Command<PatternsSettings>
 {
-    public override int Execute(CommandContext context, PatternsSettings settings)
+    protected override int Execute(
+        CommandContext context,
+        PatternsSettings settings,
+        CancellationToken cancellationToken)
     {
         var table = new Table()
             .Border(TableBorder.Rounded)

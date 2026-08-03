@@ -26,7 +26,10 @@ public sealed class BaselineSettings : CommandSettings
 
 public sealed class BaselineCommand : Command<BaselineSettings>
 {
-    public override int Execute(CommandContext context, BaselineSettings settings)
+    protected override int Execute(
+        CommandContext context,
+        BaselineSettings settings,
+        CancellationToken cancellationToken)
     {
         var projectPath = settings.Path ?? Directory.GetCurrentDirectory();
         projectPath = System.IO.Path.GetFullPath(projectPath);
